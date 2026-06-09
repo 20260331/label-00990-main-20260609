@@ -98,6 +98,7 @@ export const setupRouteGuard = (router: Router) => {
           }
 
           const layoutRoute = filteredRoutes[0];
+          layoutRoute.name = 'DynamicLayout';
 
           // Collect all menu routes (children of Layout)
           const menuRoutes: any[] = [];
@@ -116,6 +117,7 @@ export const setupRouteGuard = (router: Router) => {
             collectMenuRoutes(layoutRoute.children);
             // Store menu items for sidebar
             appStore.setPermissionRoutes(menuRoutes.filter(r => r.meta && r.meta.icon));
+            appStore.setDynamicRouteAdded(true);
             logger.info('Permission routes initialized', {
               totalRoutes: menuRoutes.length,
               menuRoutes: menuRoutes.length
