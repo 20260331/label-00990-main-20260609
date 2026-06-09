@@ -1,0 +1,89 @@
+// 全局样式变量定义
+// 确保项目内颜色、字体、间距保持一致
+
+// 颜色系统
+$color-primary: #0091D5; // 主色调（蓝色，非紫色）
+$color-success: #52C41A;
+$color-warning: #FAAD14;
+$color-danger: #F5222D;
+$color-info: #1890FF;
+
+// 中性色
+$color-text-primary: #1D2129; // 主要文本
+$color-text-regular: #4E5969; // 常规文本
+$color-text-secondary: #86909C; // 次要文本
+$color-text-placeholder: #C9CDD4; // 占位文本
+
+// 背景色
+$bg-color-page: #F5F7FA; // 页面背景
+$bg-color-white: #FFFFFF; // 白色背景
+$bg-color-hover: #F7F8FA; // 悬停背景
+
+// 边框色
+$border-color-base: #E5E6EB; // 基础边框
+$border-color-light: #F2F3F5; // 浅色边框
+
+// 阴影
+$shadow-base: 0 2px 4px rgba(0, 0, 0, 0.05);
+$shadow-card: 0 2px 12px 0 rgba(0, 0, 0, 0.05);
+$shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.08);
+$shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+
+// 字体系统
+$font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+// 字体大小层级
+$font-size-h1: 24px; // 主标题
+$font-size-h2: 20px; // 二级标题
+$font-size-h3: 18px; // 三级标题
+$font-size-body: 14px; // 正文
+$font-size-small: 12px; // 小字
+$font-size-mini: 10px; // 极小字
+
+// 行高
+$line-height-h1: 32px;
+$line-height-h2: 28px;
+$line-height-h3: 24px;
+$line-height-body: 20px;
+$line-height-small: 16px;
+
+// 字重
+$font-weight-bold: 600;
+$font-weight-medium: 500;
+$font-weight-normal: 400;
+
+// 间距系统（统一使用 8px 的倍数）
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-xxl: 40px;
+
+// 圆角
+$border-radius-sm: 2px;
+$border-radius-base: 4px;
+$border-radius-lg: 8px;
+$border-radius-round: 20px;
+
+// 过渡动画
+$transition-base: all 0.3s ease;
+$transition-fast: all 0.15s ease;
+
+// Z-index 层级
+$z-index-dropdown: 1000;
+$z-index-sticky: 1020;
+$z-index-fixed: 1030;
+$z-index-modal-backdrop: 1040;
+$z-index-modal: 1050;
+$z-index-popover: 1060;
+$z-index-tooltip: 1070;
+
+// 导出变量供其他文件使用
+:export {
+  colorPrimary: $color-primary;
+  colorTextPrimary: $color-text-primary;
+  colorTextRegular: $color-text-regular;
+  spacingMd: $spacing-md;
+  spacingLg: $spacing-lg;
+}

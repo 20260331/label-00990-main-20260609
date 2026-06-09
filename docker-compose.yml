@@ -1,0 +1,9 @@
+services:
+  frontend:
+    build:
+      context: ./frontend-admin
+      dockerfile: Dockerfile
+    container_name: vue3-linkage-system
+    ports:
+      - "8081:80"
+    restart: always

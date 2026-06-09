@@ -1,0 +1,368 @@
+@use './styles/variables.scss' as *;
+
+// Reset and Global Styles
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: $font-family-base;
+  background-color: $bg-color-page;
+  color: $color-text-primary;
+  font-size: $font-size-body;
+  line-height: $line-height-body;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// 消息提示位置配置（全局样式，因为消息组件直接添加到body）
+// ElNotification 和 ElMessage 在右上方显示，不遮挡header（header高度64px）
+.el-notification {
+  top: 80px !important;
+  right: 20px !important;
+  left: auto !important;
+  transform: translateX(0) !important;
+  z-index: 9999 !important;
+}
+
+.el-message {
+  top: 80px !important;
+  right: 20px !important;
+  left: auto !important;
+  transform: translateX(0) !important;
+  z-index: 9999 !important;
+}
+
+// 确保消息容器在右上角
+.el-message-container {
+  top: 80px !important;
+  right: 20px !important;
+  left: auto !important;
+  transform: translateX(0) !important;
+}
+
+// 针对不同位置的消息容器（Element Plus 会根据 position 添加类名）
+.el-message-container.el-message--top-right {
+  top: 80px !important;
+  right: 20px !important;
+  left: auto !important;
+  transform: translateX(0) !important;
+}
+
+.el-notification__group {
+  margin-right: 0 !important;
+}
+
+// 小屏幕适配
+@media (max-width: 1365px) {
+  .el-notification {
+    top: 80px !important;
+    right: 10px !important;
+    left: auto !important;
+    transform: translateX(0) !important;
+    z-index: 9999 !important;
+  }
+
+  .el-message {
+    top: 80px !important;
+    right: 10px !important;
+    left: auto !important;
+    transform: translateX(0) !important;
+    z-index: 9999 !important;
+  }
+
+  .el-message-container {
+    top: 80px !important;
+    right: 10px !important;
+    left: auto !important;
+    transform: translateX(0) !important;
+  }
+
+  .el-message-container.el-message--top-right {
+    top: 80px !important;
+    right: 10px !important;
+    left: auto !important;
+    transform: translateX(0) !important;
+  }
+}
+
+#app {
+  height: 100%;
+}
+
+// 字体层级定义
+h1 {
+  font-size: $font-size-h1;
+  line-height: $line-height-h1;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  margin: 0;
+}
+
+h2 {
+  font-size: $font-size-h2;
+  line-height: $line-height-h2;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  margin: 0;
+}
+
+h3 {
+  font-size: $font-size-h3;
+  line-height: $line-height-h3;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  margin: 0;
+}
+
+p {
+  font-size: $font-size-body;
+  line-height: $line-height-body;
+  color: $color-text-regular;
+  margin: 0;
+}
+
+// Scrollbar styling
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.2);
+  transition: $transition-base;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.3);
+  }
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+// Element Plus Overrides
+.el-menu {
+  border-right: none !important;
+}
+
+.el-card {
+  border-radius: $border-radius-lg;
+  border: 2px solid rgba($color-primary, 0.15);
+  box-shadow: $shadow-card !important;
+  background: $bg-color-white;
+  transition: $transition-base;
+  position: relative;
+  overflow: hidden;
+
+  // 添加边框高光效果
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, $color-primary 0%, color-mix(in srgb, $color-primary 85%, white 15%) 50%, $color-primary 100%);
+    opacity: 0;
+    transition: $transition-base;
+  }
+
+  &:hover {
+    box-shadow: $shadow-hover !important;
+    border-color: rgba($color-primary, 0.3);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  .el-card__header {
+    overflow: hidden;
+    padding: $spacing-md $spacing-lg;
+    border-bottom: 2px solid rgba($color-primary, 0.1);
+    font-weight: $font-weight-bold;
+    font-size: $font-size-h3;
+    color: $color-text-primary;
+    background: linear-gradient(135deg, #F8FAFC 0%, #F0F7FF 100%);
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    position: relative;
+
+    // 添加左侧装饰条
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, $color-primary 0%, color-mix(in srgb, $color-primary 85%, white 15%) 100%);
+      border-radius: 0 $border-radius-sm $border-radius-sm 0;
+    }
+  }
+
+  .el-card__body {
+    padding: $spacing-lg;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFC 100%);
+  }
+}
+
+// 按钮交互增强
+.el-button {
+  transition: $transition-base;
+}
+
+// 表格样式 - 使用全局样式覆盖
+:deep(.el-table) {
+  width: 100% !important;
+
+  .el-table__header-wrapper {
+    width: 100% !important;
+
+    .el-table__header {
+      width: 100% !important;
+
+      th {
+        background: #F5F7FA !important;
+        background-color: #F5F7FA !important;
+        color: $color-text-primary !important;
+        font-weight: $font-weight-bold !important;
+        border-bottom: 2px solid rgba($color-primary, 0.2) !important;
+
+        .cell {
+          font-weight: $font-weight-bold !important;
+          color: $color-text-primary !important;
+        }
+      }
+    }
+  }
+
+  .el-table__body-wrapper {
+    width: 100% !important;
+
+    .el-table__body {
+      width: 100% !important;
+
+      tr {
+        &:hover {
+          background-color: rgba($color-primary, 0.03) !important;
+        }
+      }
+    }
+  }
+}
+
+// 直接针对表格头部设置样式
+.el-table th.el-table__cell {
+  background: #F5F7FA !important;
+  background-color: #F5F7FA !important;
+  color: $color-text-primary !important;
+  font-weight: $font-weight-bold !important;
+  border-bottom: 2px solid rgba($color-primary, 0.2) !important;
+}
+
+.el-table th.el-table__cell .cell {
+  font-weight: $font-weight-bold !important;
+  color: $color-text-primary !important;
+}
+
+// 表格容器样式
+.table-card {
+  width: 100%;
+
+  :deep(.el-card__body) {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  :deep(.el-table) {
+    .el-table__body-wrapper {
+      overflow-x: hidden !important;
+    }
+  }
+}
+
+// Dialog 样式增强 - header 背景色区分
+.el-dialog {
+  border-radius: $border-radius-lg !important;
+  overflow: hidden;
+  padding: 0 !important;
+
+  .el-dialog__header {
+    background: linear-gradient(135deg, $color-primary 0%, color-mix(in srgb, $color-primary 90%, white 10%) 100%);
+    padding: $spacing-md $spacing-lg !important;
+    margin-right: 0 !important;
+    position: relative;
+
+    .el-dialog__title {
+      color: #FFFFFF !important;
+      font-weight: $font-weight-bold;
+      font-size: $font-size-h3;
+    }
+
+    .el-dialog__headerbtn {
+      top: 50% !important;
+      right: $spacing-md !important;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+
+      .el-dialog__close {
+        color: #FFFFFF !important;
+        font-size: 20px;
+        font-weight: bold;
+
+        &:hover {
+          color: #FFFFFF !important;
+          opacity: 0.8;
+        }
+      }
+    }
+  }
+
+  .el-dialog__body {
+    padding: $spacing-lg !important;
+  }
+
+  .el-dialog__footer {
+    padding: $spacing-md $spacing-lg !important;
+    border-top: 1px solid $border-color-light;
+    background: #FAFBFC;
+  }
+}
+
+// 链接样式
+a {
+  color: $color-primary;
+  text-decoration: none;
+  transition: $transition-base;
+
+  &:hover {
+    color: color-mix(in srgb, $color-primary 90%, black 10%);
+    text-decoration: underline;
+  }
+
+  &:active {
+    color: color-mix(in srgb, $color-primary 85%, black 15%);
+  }
+}
+
+// 过渡动画
+.fade-transform-leave-active,
+.fade-transform-enter-active {
+  transition: $transition-base;
+}
+
+.fade-transform-enter-from {
+  opacity: 0;
+  transform: translateX(-30px);
+}
+
+.fade-transform-leave-to {
+  opacity: 0;
+  transform: translateX(30px);
+}
