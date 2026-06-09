@@ -1,4 +1,6 @@
 import { defineStore } from 'pinia';
+import { useAppStore } from './appStore';
+import router from '@/router';
 
 export interface UserState {
   token: string | null;
@@ -55,9 +57,19 @@ export const useUserStore = defineStore('user', {
       this.token = null;
       this.roles = [];
       this.userName = '';
+      // 同步清理 localStorage 中的会话数据
       localStorage.removeItem('token');
       localStorage.removeItem('userName');
       localStorage.removeItem('roles');
+      localStorage.removeItem('user_basic_info');
+      localStorage.removeItem('user_notification_settings');
+      // 清理应用会话数据（菜单等内存中的数据）
+      const appStore = useAppStore();
+      appStore.resetState();
+      // 移除上一会话动态注册的 Layout 权限路由，避免不同角色登录时残留可访问路由
+      if (router.hasRoute('Layout')) {
+        router.removeRoute('Layout');
+      }
     }
   }
 });

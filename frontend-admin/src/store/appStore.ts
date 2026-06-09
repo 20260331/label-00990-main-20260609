@@ -66,6 +66,13 @@ export const useAppStore = defineStore('app', {
         // 进入桌面端模式：恢复用户之前的折叠状态
         this.sidebarCollapse = this.userCollapsed;
       }
+    },
+    // 重置应用会话状态（菜单数据、激活项、折叠状态等）
+    resetState() {
+      this.sidebarCollapse = false;
+      this.activeMenu = '/product-ability';
+      this.permissionRoutes = [];
+      this.userCollapsed = false;
     }
   }
 });
