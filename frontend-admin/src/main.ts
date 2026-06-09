@@ -46,6 +46,17 @@ app.use(ElementPlus, {
 // Setup Route Guard after Pinia and Router are initialized
 setupRouteGuard(router)
 
+window.addEventListener('storage', async (event) => {
+  if (event.key === 'token' && !event.newValue) {
+    const { useUserStore } = await import('@/store/userStore')
+    const userStore = useUserStore()
+    if (userStore.token) {
+      userStore.logout()
+    }
+    router.push('/login')
+  }
+})
+
 app.mount('#app')
 
 logger.info('Application mounted successfully')

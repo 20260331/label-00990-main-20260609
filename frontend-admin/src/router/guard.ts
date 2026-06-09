@@ -55,6 +55,9 @@ export const setupRouteGuard = (router: Router) => {
 
       // 未登录时，如果是404页面，允许访问
       if (!token) {
+        if (appStore.permissionRoutes.length > 0 || router.hasRoute('Layout')) {
+          userStore.logout();
+        }
         if (to.name === 'NotFound') {
           logger.debug('404 page accessed (not authenticated)', { path: to.path });
           next();

@@ -58,14 +58,19 @@ export const useAppStore = defineStore('app', {
       this.isMobile = isMobile;
 
       if (isMobile) {
-        // 进入移动端模式：只有当用户没有手动折叠时，才自动折叠
         if (!this.userCollapsed) {
           this.sidebarCollapse = true;
         }
       } else {
-        // 进入桌面端模式：恢复用户之前的折叠状态
         this.sidebarCollapse = this.userCollapsed;
       }
+    },
+    resetState() {
+      this.sidebarCollapse = false;
+      this.activeMenu = '/product-ability';
+      this.permissionRoutes = [];
+      this.isMobile = false;
+      this.userCollapsed = false;
     }
   }
 });
