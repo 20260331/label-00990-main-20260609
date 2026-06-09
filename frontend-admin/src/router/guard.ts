@@ -123,7 +123,8 @@ export const setupRouteGuard = (router: Router) => {
           }
 
           // Add the layout route with all its children
-          router.addRoute(layoutRoute);
+          // 显式命名，便于退出登录时通过 router.removeRoute 清理
+          router.addRoute({ ...layoutRoute, name: 'Layout' });
           logger.debug('Layout route added to router');
 
           // Wait for routes to be fully registered
