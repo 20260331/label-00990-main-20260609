@@ -54,9 +54,10 @@ export const constantRoutes: RouteRecordRaw[] = [
 export const asyncRoutes: RouteRecordRaw[] = [
   {
     path: '/',
-    component: Layout, // Lazy loaded Layout component
+    name: 'Layout',
+    component: Layout,
     redirect: '/product-ability',
-    meta: { hidden: true, requiresAuth: true }, // The root layout route isn't a menu item itself
+    meta: { hidden: true, requiresAuth: true },
     children: [
         {
             path: '/product-ability',

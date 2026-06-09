@@ -1,4 +1,7 @@
 import { defineStore } from 'pinia';
+import router from '@/router';
+import { useAppStore } from '@/store/appStore';
+import { clearRouteLoadStatus } from '@/utils/route-loader';
 
 export interface UserState {
   token: string | null;
@@ -6,7 +9,6 @@ export interface UserState {
   roles: string[];
 }
 
-// 从 localStorage 读取初始状态
 const getStoredToken = (): string | null => {
   return localStorage.getItem('token') || null;
 };
@@ -19,6 +21,8 @@ const getStoredRoles = (): string[] => {
   const rolesStr = localStorage.getItem('roles');
   return rolesStr ? JSON.parse(rolesStr) : [];
 };
+
+const layoutRouteName = 'Layout';
 
 export const useUserStore = defineStore('user', {
   state: (): UserState => ({
@@ -58,6 +62,15 @@ export const useUserStore = defineStore('user', {
       localStorage.removeItem('token');
       localStorage.removeItem('userName');
       localStorage.removeItem('roles');
+
+      const appStore = useAppStore();
+      appStore.resetState();
+
+      if (router.hasRoute(layoutRouteName)) {
+        router.removeRoute(layoutRouteName);
+      }
+
+      clearRouteLoadStatus();
     }
   }
 });
