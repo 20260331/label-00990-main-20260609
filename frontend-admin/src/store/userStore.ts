@@ -1,4 +1,7 @@
 import { defineStore } from 'pinia';
+import { useAppStore } from './appStore';
+import router from '@/router';
+import { clearRouteLoadStatus } from '@/utils/route-loader';
 
 export interface UserState {
   token: string | null;
@@ -19,6 +22,18 @@ const getStoredRoles = (): string[] => {
   const rolesStr = localStorage.getItem('roles');
   return rolesStr ? JSON.parse(rolesStr) : [];
 };
+
+// 需要清理的用户相关 localStorage key 列表
+const USER_STORAGE_KEYS = [
+  'token',
+  'userName',
+  'roles',
+  'sidebarCollapse',
+  'activeMenu',
+  'userCollapsed',
+  'user_basic_info',
+  'user_notification_settings'
+];
 
 export const useUserStore = defineStore('user', {
   state: (): UserState => ({
@@ -55,9 +70,23 @@ export const useUserStore = defineStore('user', {
       this.token = null;
       this.roles = [];
       this.userName = '';
-      localStorage.removeItem('token');
-      localStorage.removeItem('userName');
-      localStorage.removeItem('roles');
+      
+      // 清理所有用户相关的 localStorage
+      USER_STORAGE_KEYS.forEach(key => {
+        localStorage.removeItem(key);
+      });
+      
+      // 清理应用状态
+      const appStore = useAppStore();
+      appStore.resetState();
+      
+      // 移除动态添加的路由
+      if (router.hasRoute('Layout')) {
+        router.removeRoute('Layout');
+      }
+      
+      // 清理路由加载状态缓存
+      clearRouteLoadStatus();
     }
   }
 });
