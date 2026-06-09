@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia';
+import { useAppStore } from './appStore';
 
 export interface UserState {
   token: string | null;
@@ -6,7 +7,6 @@ export interface UserState {
   roles: string[];
 }
 
-// 从 localStorage 读取初始状态
 const getStoredToken = (): string | null => {
   return localStorage.getItem('token') || null;
 };
@@ -58,6 +58,11 @@ export const useUserStore = defineStore('user', {
       localStorage.removeItem('token');
       localStorage.removeItem('userName');
       localStorage.removeItem('roles');
+      localStorage.removeItem('user_basic_info');
+      localStorage.removeItem('user_notification_settings');
+
+      const appStore = useAppStore();
+      appStore.resetState();
     }
   }
 });
